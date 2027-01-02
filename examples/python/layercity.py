@@ -38,11 +38,12 @@ def get(path, params=None):
         body = {"message": response.text}
 
     if response.status_code == 402:
-        # Free tier used up for this month: add a card and the same key keeps working.
         sys.exit(
-            "Free requests for this month are used up.\n"
-            "Add a card to keep going: " + str(body.get("upgrade_url", "https://data.layercity.com/account"))
+            "402: free allowance used up. Wait for the monthly reset or choose a plan at "
+            + str(body.get("upgrade_url") or "https://data.layercity.com/account")
         )
+    if response.status_code == 429:
+        sys.exit("429: plan limit reached. Check Retry-After and usage at https://data.layercity.com/account")
     if response.status_code in (401, 403):
         sys.exit(
             "API key rejected ({}): {}\n"

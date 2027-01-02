@@ -6,6 +6,8 @@ Unofficial: Layercity is not affiliated with StreetEasy. StreetEasy does not off
 
 This repo has working examples in Python and JavaScript.
 
+[API reference](https://layercity.com/docs/streeteasy) · [NYC neighborhood rent tracker](https://layercity.com/guides/nyc-rental-listings-api) · [Pricing](https://layercity.com/api-key)
+
 ## Quick start
 
 1. Get a free API key (sign in with an emailed code, no card): https://data.layercity.com/account
@@ -93,7 +95,7 @@ Search endpoints return `{"pagination": {"count", "nextOffset"}, "listings": [..
 
 | Parameter | Endpoints | Notes |
 | --- | --- | --- |
-| `areas` | all searches (required) | Comma-separated StreetEasy area slugs, e.g. `williamsburg`, `west-village`, `all-downtown`, `jersey-city`. A parent area includes its sub-areas (`williamsburg` includes `east-williamsburg`). Full list in the [docs](https://streasy.gitbook.io/search-api/rentals-api/active-rentals-search-api). |
+| `areas` | all searches (required) | Comma-separated StreetEasy area slugs, e.g. `williamsburg`, `west-village`, `all-downtown`, `jersey-city`. A parent area includes its sub-areas (`williamsburg` includes `east-williamsburg`). [List available areas](https://layercity.com/docs/streeteasy/areas). |
 | `minPrice`, `maxPrice` | sales, rentals | Asking price (monthly rent for rentals) |
 | `minBeds`, `maxBeds`, `minBaths` | sales, rentals | |
 | `noFee` | rentals | `true` for no-fee rentals only |
@@ -198,8 +200,11 @@ Then ask things like "cheapest no-fee 1-bedrooms in Williamsburg under $4,500" o
 
 ## Pricing, freshness and coverage
 
-- Pricing: the first 1,000 requests each month are free, no card. After that a free key gets `402` with an `upgrade_url`; add a card there and the same key keeps working at $1.00 per 1,000 requests. One key also works for Layercity's other datasets (Realtor.ca, Rentals.ca, Crexi), each with its own 1,000 free requests.
-- Free-tier responses carry an `X-Free-Remaining` header. Auth and billing errors are JSON: `401` no key, `403` invalid key, `402` free tier used up.
+Get 1,000 free requests per dataset each month. Paid plans start at $29/month for 15,000 requests shared across datasets. Extra requests are optional. [See current pricing and limits](https://layercity.com/api-key).
+
+- A free key returns `402` when its allowance runs out. Wait for the monthly reset or follow `upgrade_url` to choose a plan with the same key.
+- A paid plan returns `429` at its limit unless you enabled extra requests. Check `Retry-After` before retrying.
+- Check `X-Free-Remaining` or `X-Plan-Remaining` to monitor usage.
 - Freshness: new listings show up the same day; `/sales/today` returns homes listed today.
 - Coverage: every StreetEasy area. 1M+ property records (sales, rentals, sold and past rentals) across 500+ neighborhoods in Manhattan, Brooklyn, Queens, the Bronx, Staten Island and New Jersey (Jersey City, Hoboken, Weehawken, Fort Lee and more).
 
@@ -227,7 +232,8 @@ Any MCP client can, through `https://data.layercity.com/mcp/streeteasy`. See the
 
 ## Links
 
-- API docs: https://streasy.gitbook.io/search-api (machine-readable index: https://streasy.gitbook.io/search-api/llms.txt)
+- [API reference](https://layercity.com/docs/streeteasy) · [Markdown](https://layercity.com/docs/streeteasy.md)
+- OpenAPI spec: https://data.layercity.com/s/openapi.json
 - Dataset page: https://layercity.com/datasets/streeteasy (Markdown: https://layercity.com/datasets/streeteasy.md)
 - NYC rent prices by neighborhood: https://layercity.com/rent/new-york
 - Layercity for AI assistants: https://layercity.com/llms.txt

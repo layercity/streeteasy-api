@@ -36,11 +36,13 @@ export async function get(path, params = {}) {
   }
 
   if (response.status === 402) {
-    // Free tier used up for this month: add a card and the same key keeps working.
     fail(
-      "Free requests for this month are used up.\n" +
-        "Add a card to keep going: " + (body.upgrade_url ?? "https://data.layercity.com/account"),
+      "402: free allowance used up. Wait for the monthly reset or choose a plan at " +
+        (body.upgrade_url || "https://data.layercity.com/account")
     );
+  }
+  if (response.status === 429) {
+    fail("429: plan limit reached. Check Retry-After and usage at https://data.layercity.com/account");
   }
   if (response.status === 401 || response.status === 403) {
     fail(
